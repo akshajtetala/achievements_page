@@ -1045,6 +1045,17 @@ section[data-page]:not([hidden]) { animation: pageFade .55s ease both; }
 .sfx-toggle[aria-pressed="false"] .wave { opacity: 0; }
 .sfx-toggle[aria-pressed="false"] { color: var(--muted); }
 @media print { .sfx-toggle { display: none !important; } }
+
+.print-toast {
+  position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 90;
+  padding: 12px 18px; border-radius: 14px; font-size: .9rem; font-weight: 600; color: var(--ink);
+  background: rgb(255 255 255 / 85%); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 12px 30px rgb(30 64 175 / 20%), inset 0 1px 0 #fff;
+  animation: toastIn .3s ease both;
+}
+.print-toast.out { opacity: 0; transition: opacity .4s ease; }
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media print { .print-toast { display: none !important; } }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Akshaj Tetala","sameAs":["https://github.com/akshajtetala"]}</script>
 </head>
@@ -1088,7 +1099,7 @@ section[data-page]:not([hidden]) { animation: pageFade .55s ease both; }
         <div class="actions">
           <a class="button primary" href="#/journey">Explore my journey</a>
           <a class="button secondary glass" href="#/about">A little about me</a>
-          <a class="button secondary glass" href="#" id="printBtn">Save as PDF</a>
+          <a class="button secondary glass" id="printBtn" href="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChBa3NoYWogVGV0YWxhKSAvQ3JlYXRpb25EYXRlIChEOjIwMjYxMTI4MTUxNzU0KzAwJzAwJykgL0NyZWF0b3IgKFwodW5zcGVjaWZpZWRcKSkgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMjYxMTI4MTUxNzU0KzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKFwodW5zcGVjaWZpZWRcKSkgL1RpdGxlIChBa3NoYWogVGV0YWxhIC0gQ3JlZGVudGlhbHMpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKNyAwIG9iago8PAovQ291bnQgMSAvS2lkcyBbIDQgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDE2MzkKPj4Kc3RyZWFtCkdhdWBUOTJqazEmQUk9L29QIl1BSyNhJGNhLkFiLCFRImhGTTJUJmQmV1RCYk5nNyFlO1hDVUVRNjFaTExrM0NNO2xQO3FbYWpaSD9YSzpRTj87J3JOVFU6cyZVWlllNVVdJXA1YV1NNTNlcCNOcTU2VFs0JD1PL0ckb1Q/NCVfKlpVSFJha0FJIi8qKyJaRHRePzdhPm1HTSNVXWZZWDxhLjRbK0BWPXRvSUo6ViFJKVs2TiZ0MTFxKyFPdGhCc2RobVQ6W3JkSlwwTHNcLmooOmA8b1VRXEosanJROkFvODk6XWFVRDpaXnU2TC9WPG8lQlAyPnJdMG4vVm9fX1VXREBtOjFsOEBCMWFJaDk+KUM6TURVTyVLImJFY3FSSHRtMTdRRWNvKCkpOCY/W2NHYzFuc0xoK3I5ZUswbiUnYSkzYFEtZ2Q8V1EkVG1PWlhQZmxgWD0/anFiWnU5LW9eOFNgTW5NTTRjMyFXQ3RKRDE9P2MnKG1lNDNCOipvVjcxTDQ6SU5lY2VNYFxWI0BQYVheOmlKIlV1alo8SmgjXz9uTjE5XmhMIjxOLVtQPjU6RDJbOipwcjFDZSJOVyNDKi9XMjw/NThCdWlwQiNHNWlFVGRqLlZNKUVUUCkuOklvNiQ2bFdvJ1BfJT1zUCRfYDkiL2VbXCo8SmQvLl9jU1E+LDFSN2VcVl9dYjtQZT9FKFFIPmVJR2o+bXBUM28+Uys2OTlsXjpCOjAhJlkvNmV1XmpQZlgmS0ZnImpkIm0xWXVhUTU2OUxPJ046Y0UvR2s/LCUrTUxPWSoyN3EyZlhPLlxfS1wvSWNRQkszUkMyZXNhQjtxZ2xXTXQsIkxeJGReYU43RkJgNjxgKUItO2UxU2g1WT5lLS5Ic2JaKlxBJiUqOkEzLHMyc1QhVixdOUQ2ITVGIyxgOmszPG1zP2k1bjhFNFNXISI5clpQWCdlaWcnayIpSnVUSk83TEcoOF0uUz4mYWpsaUhOJVgmWV1XSVdbVkoqQTVccDM2Q3FgUFNLRDllRCR0WSMhWmMtUDlaSzJSRHBTbVJOOWVFYFooJTNjI1gvR0tlblZJS2ljPEYmQDZRTiVlOVlyL1swUz5IZ3NtLm8qNW8kNz9wdD9pTmZEWjROVT1AU2Q1S0lIbk8/VS4kKmgpbWUnYGtHKDBtQnBSaStDcDtwcFMnKkJWT0hqJyxub0dQbG5SVV85QVg3UkoxO106Uz82ZE9FUiFyZUNncEhmTSRUZj8mT2I0bzhKTDQ4Um1TLEJtUExcUSNFRCdOQlVyQ1lvNlBARWM6JGNjTmlVclpMPTxoWFVCSiVWS3JuK19GZXMqc2c5aVYwJEVbc1ReKXBkaTElUmkySz0zUU1nQSUzVyhbSUxcIT1cOGxITUpAWFtHOHJTWzNrMVQnaU1lK0phSEJmMFxbRVBkQTAqR2Q7QFBIZkY4XXQyN25fJ1FXMik2RzMqcXJsTTguPG86aHIpUDhEcUNIN046OVZ0aEAmM2hiXjJkUXBRMUI5UjdTMicwM1hfRUZoQFlvMzM2KlFCRUMlYi1eZyxnSTJAZm5oZUg5UEY5QUdnYEhgOXJAZ3FaZT9ncTA0USQhSlM+PGNOKlpyR2soYzdQLVhBKGg3RS5gX0skcSc7JUJjVykyOUcnWjU4bmVkKmg0MzhBWzFGXHA2Z15zTD5iNE5BPlV0UG45NDNlV3RMUDxmaWUmR2NBbVcsOzNVX1tvZ2N1TGBPOVEoJ01jajJJJkYocjNrMGZRbjQtXSxwOWlDU29sYUk2c2hyN1xUX2BWJyNIbkdLcD0iSlg8LV1KNyxAYTBCcm1galw8XmpjNWdOaktBLSdmOSktKG1jcT4qRUNEVW88ImlcJ2pPSUg5JHI8dDAobl1wWTsyU2xZIWRlQCM8IXBjOzMmUV0iKVVbakUiWlFNdTUuZyNjSl07QzlQRnI0QWxNSXRMP1FAaHNkSTc/MVs2XlJbVzotaEYjSU5NPU1DSjhNUmc0ZyI3WGcyUUNsZGcmKjNtXFw+VC1jNGE3WVxxRjBVJk1uZFZwZzBgbEVRWyxbX0hCUSxdbSIjYygkbGdVV09XRk5ANS1BQm0qIWNRM2ZDV1NxMlhOWGdORUhGMiRFUWctUDExOklMbUdAPURdaTJVSGdcSDs5IXRzaHEjRURwMkgyfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDkgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAowMDAwMDAwNTE0IDAwMDAwIG4gCjAwMDAwMDA1ODIgMDAwMDAgbiAKMDAwMDAwMDg3NiAwMDAwMCBuIAowMDAwMDAwOTM1IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPGFkOGJlZTNkM2NiNTBiM2QwNDAxMzlkOTVhODYxZThkPjxhZDhiZWUzZDNjYjUwYjNkMDQwMTM5ZDk1YTg2MWU4ZD5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gNiAwIFIKL1Jvb3QgNSAwIFIKL1NpemUgOQo+PgpzdGFydHhyZWYKMjY2NQolJUVPRgo=" download="Akshaj-Tetala-Credentials.pdf">Download PDF</a>
         </div>
         <div class="stats">
           <div class="stat glass"><b data-count="5">5</b><span>Awards</span></div>
@@ -1489,9 +1500,7 @@ section[data-page]:not([hidden]) { animation: pageFade .55s ease both; }
   });
 })();
 </script>
-<script>
-document.getElementById('printBtn').addEventListener('click', function (e) { e.preventDefault(); window.print(); });
-</script>
+
 <script>
 (function () {
   var pages = ['home', 'journey', 'about'];
