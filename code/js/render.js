@@ -1,0 +1,11 @@
+const S=window.SITE,$=q=>document.querySelector(q),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');
+const count=c=>S.results.filter(r=>c.includes(r.cat)).length;
+$('#intro-text').textContent=S.intro;
+$('#stats').innerHTML=[['Awards',S.results.length],['Hackathon and TSA',count(['hack','tsa'])],['Robotics',count(['rob'])]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+$('#project-list').innerHTML=S.projects.map(p=>`<article><div class="shot"><b>${esc(p.code)}</b><img src="${p.image}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()"></div><div><h3>${esc(p.name)}</h3><p class="dim">${esc(p.tag)}</p><p>${esc(p.text)}</p>${p.link?`<a href="${p.link}">View project</a>`:''}</div></article>`).join('');
+const row=r=>`<li data-c="${r.cat}" style="view-transition-name:r${S.results.indexOf(r)}"><b class="code">${esc(r.pos)}</b><div><h4>${r.link?`<a href="${r.link}">${esc(r.title)}</a>`:esc(r.title)}</h4><p>${esc([r.place,r.when].join(', '))}</p>${r.detail?`<p class="dim">${esc(r.detail)}</p>`:''}${r.team?`<p class="dim">Team: ${esc(r.team)}</p>`:''}</div>${r.logo?`<img src="${r.logo}" alt="">`:''}</li>`;
+$('#result-list').innerHTML=[...new Set(S.results.map(r=>r.year))].map(y=>`<div class="year"><h3>${y}</h3><ul>${S.results.filter(r=>r.year===y).map(row).join('')}</ul></div>`).join('');
+$('#filters').innerHTML=[['all','All'],['rob','Robotics'],['hack','Hackathons'],['tsa','TSA'],['res','Research']].map(([k,v],i)=>`<button data-f="${k}" aria-pressed="${!i}">${v}</button>`).join('');
+$('#school-list').innerHTML=S.schools.map(([n,d])=>`<li><h3>${esc(n)}</h3><p class="dim">${esc(d)}</p></li>`).join('');
+$('#skill-list').innerHTML=Object.entries(S.skills).map(([k,v])=>`<div><h3>${k}</h3><p class="dim">${v}</p></div>`).join('');
