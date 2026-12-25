@@ -1,0 +1,7 @@
+.motion .spiral .panels,.motion #garage .panels{z-index:3;opacity:0;transition:opacity .08s linear;--half:250px;
+ -webkit-mask-image:conic-gradient(from 115deg at var(--x0,45%) var(--y0,55%),#00000000,#000000 22deg 108deg,#00000000 130deg),conic-gradient(from 115deg at var(--x1,55%) var(--y1,55%),#00000000,#000000 22deg 108deg,#00000000 130deg),linear-gradient(90deg,#00000000 calc(50% - var(--half)),#000000 calc(50% - var(--half) + 70px) calc(50% + var(--half) - 70px),#00000000 calc(50% + var(--half)));
+ -webkit-mask-composite:source-over,source-in;
+ mask-image:conic-gradient(from 115deg at var(--x0,45%) var(--y0,55%),#00000000,#000000 22deg 108deg,#00000000 130deg),conic-gradient(from 115deg at var(--x1,55%) var(--y1,55%),#00000000,#000000 22deg 108deg,#00000000 130deg),linear-gradient(90deg,#00000000 calc(50% - var(--half)),#000000 calc(50% - var(--half) + 70px) calc(50% + var(--half) - 70px),#00000000 calc(50% + var(--half)));
+ mask-composite:add,intersect}
+.motion #garage.beam .panels{opacity:1}
+@media(max-width:799px){.motion #garage .panels{--half:54vw}}
